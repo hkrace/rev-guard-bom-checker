@@ -1,0 +1,6 @@
+No.,Quantity,Comment,Designator,Footprint,Value,Manufacturer Part,Supplier Part
+1,1,10k,R1,0603,10kΩ,,
+2,1,100nF,C1,0603,100nF,,
+3,1,STM32,U1,LQFP-48,STM32F103C8T6,STM32F103C8T6,
+4,1,10k,R1,0603,10kΩ,,
+5,1,10uF,C2,,10uF,,
