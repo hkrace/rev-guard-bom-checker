@@ -115,3 +115,37 @@ def test_markdown_contains_added_component_summary(tmp_path: Path):
     assert "参数:100nF" in markdown
     assert "封装:0603" in markdown
     assert "厂家料号:CL10B104KB8NNNC" in markdown
+
+
+def test_empty_file_raises_value_error(tmp_path: Path):
+    bom_path = tmp_path / "empty.csv"
+    bom_path.write_text("", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="缺少表头"):
+        read_bom_csv(str(bom_path))
+
+
+def test_header_without_designator_raises_value_error(tmp_path: Path):
+    bom_path = tmp_path / "no_designator.csv"
+    write_csv(
+        bom_path,
+        "Value,Footprint,Manufacturer Part,Quantity\n"
+        "10k,0603,RES-10K,1\n",
+    )
+
+    with pytest.raises(ValueError, match="位号列"):
+        read_bom_csv(str(bom_path))
+
+
+def test_gbk_encoded_bom_is_read(tmp_path: Path):
+    bom_path = tmp_path / "gbk.csv"
+    bom_path.write_bytes(
+        "位号,参数,封装,厂家料号,数量\n"
+        "R1,10k,0603,RES-10K,1\n".encode("gb18030")
+    )
+
+    bom = read_bom_csv(str(bom_path))
+
+    assert bom["encoding"] == "gb18030"
+    assert get_value(bom["rows"][0], bom["columns"], "designator") == "R1"
+    assert get_value(bom["rows"][0], bom["columns"], "value") == "10k"
