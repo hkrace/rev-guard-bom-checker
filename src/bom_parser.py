@@ -140,3 +140,11 @@ def read_bom_csv(path: str | Path) -> Dict:
         "columns": columns,
         "rows": rows,
     }
+
+
+def get_value(row: dict, columns: dict, field: str) -> str:
+    column = columns.get(field)
+    if not column:
+        return ""
+    value = row.get(column, "")
+    return str(value or "").strip()
