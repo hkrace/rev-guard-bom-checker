@@ -57,7 +57,7 @@ def check_bom(bom: Dict) -> List[Dict]:
                 "severity": "high",
                 "row": "",
                 "designator": designator,
-                "message": f"位号 {designator} 出现 {count} 次",
+                "message": f"重复位号：{designator} 出现 {count} 次",
             })
 
     return issues

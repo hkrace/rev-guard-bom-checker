@@ -49,9 +49,10 @@ def compare_boms(old_path: str, new_path: str) -> Dict:
                 "change_type": "removed",
                 "severity": "high",
                 "field": "all",
+                "field_label": "器件",
                 "old_value": old_row,
                 "new_value": "",
-                "message": "器件已删除，需要确认电路是否仍需要该器件",
+                "message": f"{designator} 已删除，需要确认电路是否仍需要该器件",
             })
             continue
 
@@ -61,9 +62,10 @@ def compare_boms(old_path: str, new_path: str) -> Dict:
                 "change_type": "added",
                 "severity": "medium",
                 "field": "all",
+                "field_label": "器件",
                 "old_value": "",
                 "new_value": new_row,
-                "message": "新增器件，需要确认其连接、封装和物料信息",
+                "message": f"{designator} 新增器件，需要确认其连接、封装和物料信息",
             })
             continue
 
@@ -84,7 +86,9 @@ def compare_boms(old_path: str, new_path: str) -> Dict:
                     "field_label": label,
                     "old_value": old_value,
                     "new_value": new_value,
-                    "message": f"{label}由“{old_value}”变为“{new_value}”",
+                    "message": (
+                        f"{designator} 的{label}由“{old_value}”变为“{new_value}”"
+                    ),
                 })
 
     summary = {
@@ -97,6 +101,8 @@ def compare_boms(old_path: str, new_path: str) -> Dict:
     return {
         "old_file": old_path,
         "new_file": new_path,
+        "old_columns": old_bom["columns"],
+        "new_columns": new_bom["columns"],
         "summary": summary,
         "changes": changes,
     }
