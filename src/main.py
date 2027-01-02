@@ -6,6 +6,7 @@ from pathlib import Path
 
 from src.bom_parser import read_bom_csv
 from src.comparator import compare_boms
+from src.report import write_markdown
 from src.rules import check_bom
 
 
@@ -22,6 +23,7 @@ def main() -> None:
     parser.add_argument("--old", help="旧版 BOM CSV 文件路径")
     parser.add_argument("--new", help="新版 BOM CSV 文件路径")
     parser.add_argument("--output", help="JSON 结果输出路径")
+    parser.add_argument("--markdown", help="Markdown 报告输出路径")
     args = parser.parse_args()
 
     if args.old and args.new:
@@ -39,6 +41,10 @@ def main() -> None:
         parser.error("请使用 --bom，或同时提供 --old 和 --new")
 
     write_json(result, args.output)
+
+    if args.markdown:
+        write_markdown(result, args.markdown)
+        print(f"\nMarkdown 报告已写入：{args.markdown}")
 
 
 if __name__ == "__main__":
